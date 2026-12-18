@@ -12,6 +12,7 @@ import Pied from './components/Pied.jsx'
 function App() {
   const [taches, setTaches] = useState([])
   const [filtre, setFiltre] = useState('toutes')
+  const [horlogeVisible, setHorlogeVisible] = useState(true)
   const [chargement, setChargement] = useState(true)
   const [erreur, setErreur] = useState(null)
 
@@ -74,7 +75,12 @@ function App() {
     <div className="app">
       <Entete titre="Mes tâches" sousTitre="Mon premier projet React" />
       <Carte titre="Heure actuelle">
-        <Horloge />
+        <div className="ligne">
+          {horlogeVisible && <Horloge />}
+          <button onClick={() => setHorlogeVisible((visible) => !visible)}>
+            {horlogeVisible ? 'Masquer l’horloge' : 'Afficher l’horloge'}
+          </button>
+        </div>
       </Carte>
       <Carte titre="Compteur">
         <Compteur />
